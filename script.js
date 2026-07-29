@@ -179,7 +179,7 @@ function updateUI() {
   player1.classList.toggle('active-turn', currentPlayer === 1);
   player2.classList.toggle('active-turn', currentPlayer === 2);
 
-  turnIndicator.textContent = `Vez do Jogador ${currentPlayer}`;
+  turnIndicator.textContent = `Vez da Equipe ${currentPlayer}`;
 }
 
 function showEndModal() {
@@ -187,9 +187,9 @@ function showEndModal() {
   finalScore2.textContent = scores[1];
 
   if (scores[0] > scores[1]) {
-    winnerMsg.textContent = '🏆 Jogador 1 venceu!';
+    winnerMsg.textContent = '🏆 Equipe 1 venceu!';
   } else if (scores[1] > scores[0]) {
-    winnerMsg.textContent = '🏆 Jogador 2 venceu!';
+    winnerMsg.textContent = '🏆 Equipe 2 venceu!';
   } else {
     winnerMsg.textContent = 'Empate!';
   }
