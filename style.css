@@ -6,8 +6,7 @@
 
 body {
   min-height: 100vh;
-  background: #667eea;
-  /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+  background: #f5f5f5;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   display: flex;
   justify-content: center;
@@ -16,7 +15,7 @@ body {
 }
 
 .container {
-  max-width: 800px;
+  max-width: 1200px;
   width: 100%;
 }
 
@@ -26,9 +25,8 @@ header {
 }
 
 h1 {
-  color: #fff;
+  color: #333;
   font-size: 1.8rem;
-  text-shadow: 0 2px 8px rgba(0,0,0,0.2);
   letter-spacing: 1px;
 }
 
@@ -41,18 +39,19 @@ h1 {
 }
 
 .player {
-  background: rgba(255,255,255,0.15);
+  background: #ffffff;
+  border: 2px solid #e0e0e0;
   border-radius: 12px;
   padding: 10px 20px;
   text-align: center;
   flex: 1;
   transition: all 0.3s ease;
-  backdrop-filter: blur(8px);
 }
 
 .player.active-turn {
-  background: rgba(255,255,255,0.9);
-  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  background: #fff;
+  border-color: #764ba2;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
   transform: scale(1.05);
 }
 
@@ -66,7 +65,7 @@ h1 {
 
 .player-label {
   display: block;
-  color: rgba(255,255,255,0.9);
+  color: #666;
   font-size: 0.85rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -76,15 +75,15 @@ h1 {
 
 .player-score {
   display: block;
-  color: #fff;
+  color: #333;
   font-size: 2rem;
   font-weight: 800;
 }
 
 .restart-btn {
-  background: rgba(255,255,255,0.2);
+  background: #764ba2;
   color: #fff;
-  border: 2px solid rgba(255,255,255,0.5);
+  border: none;
   padding: 10px 16px;
   border-radius: 10px;
   font-size: 0.8rem;
@@ -92,12 +91,10 @@ h1 {
   cursor: pointer;
   transition: all 0.2s;
   white-space: nowrap;
-  backdrop-filter: blur(4px);
 }
 
 .restart-btn:hover {
-  background: rgba(255,255,255,0.35);
-  border-color: #fff;
+  background: #5e3a85;
   transform: scale(1.03);
 }
 
@@ -107,21 +104,26 @@ h1 {
   font-size: 1rem;
   font-weight: 600;
   margin-bottom: 16px;
-  background: rgba(255,255,255,0.15);
+  background: #764ba2;
   padding: 8px 16px;
   border-radius: 20px;
   display: inline-block;
   width: auto;
   margin-left: auto;
   margin-right: auto;
-  backdrop-filter: blur(4px);
 }
 
 .board {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 12px;
   margin-bottom: 20px;
+}
+
+@media (min-width: 900px) {
+  .board {
+    grid-template-columns: repeat(6, 1fr);
+  }
 }
 
 .card {
@@ -159,32 +161,36 @@ h1 {
 }
 
 .card-front {
-  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  background: #2563EB;
   box-shadow: 0 4px 15px rgba(0,0,0,0.2);
 }
 
 .card-front::after {
   content: "?";
   font-size: 3rem;
-  color: rgba(255,255,255,0.6);
+  color: rgba(255,255,255,0.9);
   font-weight: 800;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.3);
 }
 
 .card-back {
   transform: rotateY(180deg);
   box-shadow: 0 4px 15px rgba(0,0,0,0.15);
-  border: 3px solid rgba(255,255,255,0.8);
+  border: 3px solid rgba(0,0,0,0.08);
   flex-direction: column;
   text-align: center;
-  padding: 10px;
+  padding: 6px;
 }
 
 .card-back.hint {
-  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
-  color: #333;
-  font-weight: 600;
-  font-size: 2rem;
-  line-height: 1.3;
+  background: #ffffff;
+  color: #2c3e50;
+  font-weight: 700;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  padding: 6px;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .card-back.shape {
@@ -192,12 +198,13 @@ h1 {
 }
 
 .card-back svg {
-  width: 80%;
-  height: 80%;
+  width: 82%;
+  height: 82%;
 }
 
 .card.matched .card-back {
   border-color: #4caf50;
+  background: #d8f5d8;
   box-shadow: 0 0 20px rgba(76,175,80,0.4);
 }
 
@@ -302,10 +309,11 @@ h1 {
 
   .board {
     gap: 8px;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
   }
 
   .card-back.hint {
-    font-size: 0.6rem;
+    font-size: 0.85rem;
   }
 
   .player {
